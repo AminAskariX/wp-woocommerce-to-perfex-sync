@@ -19,7 +19,7 @@
 
 ### ⚠️ محدودیت‌های مهم
 
-مخزن endpoint مشخصی برای Perfex ارائه نمی‌کند و سازگاری با نصب شما باید بررسی شود. آدرس و کلید پیش‌فرض در کد فقط مقدار نمایشی‌اند. کد هر پاسخ غیرخطای شبکه را موفق لاگ می‌کند و وضعیت HTTP را اعتبارسنجی نمی‌کند؛ برای همگام‌سازی مطمئن به مدیریت خطا و تکرار نیاز است. فایل `functions.php` نسخهٔ تکراری توابع را دارد و نباید هم‌زمان با فایل اصلی بارگذاری شود.
+مخزن endpoint مشخصی برای Perfex ارائه نمی‌کند و سازگاری با نصب شما باید بررسی شود. آدرس و کلید پیش‌فرض در کد فقط مقدار نمایشی‌اند. کد هر پاسخ غیرخطای شبکه را موفق لاگ می‌کند و وضعیت HTTP را اعتبارسنجی نمی‌کند؛ برای همگام‌سازی مطمئن به مدیریت خطا و تکرار نیاز است. فایل `functions.php` اکنون فقط یک پوستهٔ سازگاری است و تعریف تکراری توابع یا هوک‌ها ندارد.
 
 ### 💡 جریان داده
 
@@ -60,7 +60,7 @@ Place the repository files in a folder under `wp-content/plugins/`, activate the
 
 ### ⚠️ Important limitations
 
-The repository does not specify a working Perfex endpoint; verify compatibility with your own installation. Defaults in the code are placeholders. The code does not validate HTTP status and lacks reliable retry/error handling. `functions.php` duplicates definitions from the main plugin file and must not be loaded alongside it.
+The repository does not specify a working Perfex endpoint; verify compatibility with your own installation. Defaults in the code are placeholders. The code does not validate HTTP status and lacks reliable retry/error handling. `functions.php` is now a compatibility stub without duplicate functions or hooks.
 
 ### 💡 Data flow
 
