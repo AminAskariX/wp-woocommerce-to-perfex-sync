@@ -30,10 +30,17 @@
 | فایل | نقش |
 | --- | --- |
 | `index.php` | نقطهٔ ورود افزونه، تنظیمات و هوک‌های فعال |
-| `functions.php` | تعریف‌های تکراری و جدا از نقطهٔ ورود |
+| `functions.php` | پوستهٔ سازگاری قدیمی، بدون تعریف توابع یا هوک‌ها |
 | `admin.js` و `style.css` | دارایی‌های همراه مخزن |
 
 > 🔎 این کد قرارداد API پرفکس را تأیید نمی‌کند. قبل از اتصال دادهٔ واقعی، ساختار endpoint، مجوز دسترسی، پاسخ‌های خطا و جلوگیری از ارسال تکراری را در محیط آزمایشی بررسی کنید.
+
+### چک‌لیست بررسی پیش از انتشار
+
+- از محیط آزمایشی و کاربران ساختگی استفاده کنید؛ کلید API واقعی را در مخزن یا گزارش خطا منتشر نکنید.
+- ثبت‌نام کاربر و سفارش کاربر ثبت‌شده را جداگانه بررسی کنید؛ سفارش مهمان نباید باعث ارسال اطلاعات کاربر شود.
+- وضعیت‌های 2xx، 401، 429، 500 و قطعی شبکه را در endpoint آزمایشی بررسی کنید. نسخهٔ فعلی پاسخ غیر 2xx را درست تشخیص نمی‌دهد؛ این یک محدودیت باز است.
+- قبل از استفادهٔ واقعی، سیاست نگهداری اطلاعات، جلوگیری از ارسال تکراری و حذف اطلاعات حساس از لاگ‌ها را بررسی کنید.
 
 ### 👤 پدیدآورنده و حقوق نشر
 
@@ -71,10 +78,17 @@ This prototype connects WordPress events to an external endpoint. Registration s
 | File | Purpose |
 | --- | --- |
 | `index.php` | Plugin entry point, settings, active hooks |
-| `functions.php` | Duplicate definitions outside the entry point |
+| `functions.php` | Guarded legacy compatibility stub; no hooks or function definitions |
 | `admin.js` and `style.css` | Additional checked-in assets |
 
 > 🔎 This code does not prove compatibility with a particular Perfex API contract. Before sending real data, test the endpoint schema, permissions, error responses, and duplicate handling in a staging environment.
+
+### Pre-release staging checklist
+
+- Use a staging installation with synthetic customers; never commit live API credentials or include them in bug reports.
+- Exercise registration and a registered customer's order separately. Guest orders should not send registered-user data.
+- Exercise 2xx, 401, 429, 500 and network failure responses against a test endpoint. The current implementation does not correctly classify non-2xx responses; this remains an open limitation.
+- Verify data retention, duplicate prevention and removal of sensitive data from logs before a live deployment.
 
 ### 👤 Author and copyright
 
