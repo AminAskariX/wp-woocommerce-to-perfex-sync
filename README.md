@@ -19,7 +19,7 @@
 
 ### ⚠️ محدودیت‌های مهم
 
-مخزن endpoint مشخصی برای Perfex ارائه نمی‌کند و سازگاری با نصب شما باید بررسی شود. آدرس و کلید پیش‌فرض در کد فقط مقدار نمایشی‌اند. کد هر پاسخ غیرخطای شبکه را موفق لاگ می‌کند و وضعیت HTTP را اعتبارسنجی نمی‌کند؛ برای همگام‌سازی مطمئن به مدیریت خطا و تکرار نیاز است. فایل `functions.php` اکنون فقط یک پوستهٔ سازگاری است و تعریف تکراری توابع یا هوک‌ها ندارد.
+مخزن endpoint مشخصی برای Perfex ارائه نمی‌کند و سازگاری با نصب شما باید بررسی شود. ارسال فقط با آدرس HTTPS عمومی معتبر و کلید تنظیم‌شده انجام می‌شود؛ تغییر مسیر HTTP مجاز نیست. پاسخ‌های خارج از 2xx خطا محسوب می‌شوند و بدنهٔ پاسخ در لاگ ذخیره نمی‌شود. تکرار خودکار و تضمین عدم ارسال تکراری هنوز پیاده‌سازی نشده‌اند. فایل `functions.php` اکنون فقط یک پوستهٔ سازگاری است و تعریف تکراری توابع یا هوک‌ها ندارد.
 
 ### 💡 جریان داده
 
@@ -39,7 +39,7 @@
 
 - از محیط آزمایشی و کاربران ساختگی استفاده کنید؛ کلید API واقعی را در مخزن یا گزارش خطا منتشر نکنید.
 - ثبت‌نام کاربر و سفارش کاربر ثبت‌شده را جداگانه بررسی کنید؛ سفارش مهمان نباید باعث ارسال اطلاعات کاربر شود.
-- وضعیت‌های 2xx، 401، 429، 500 و قطعی شبکه را در endpoint آزمایشی بررسی کنید. نسخهٔ فعلی پاسخ غیر 2xx را درست تشخیص نمی‌دهد؛ این یک محدودیت باز است.
+- وضعیت‌های 2xx، 401، 429، 500 و قطعی شبکه را در endpoint آزمایشی بررسی کنید. فقط 2xx باید موفق شناخته شود.
 - قبل از استفادهٔ واقعی، سیاست نگهداری اطلاعات، جلوگیری از ارسال تکراری و حذف اطلاعات حساس از لاگ‌ها را بررسی کنید.
 
 ### 👤 پدیدآورنده و حقوق نشر
@@ -67,7 +67,7 @@ Place the repository files in a folder under `wp-content/plugins/`, activate the
 
 ### ⚠️ Important limitations
 
-The repository does not specify a working Perfex endpoint; verify compatibility with your own installation. Defaults in the code are placeholders. The code does not validate HTTP status and lacks reliable retry/error handling. `functions.php` is now a compatibility stub without duplicate functions or hooks.
+The repository does not specify a working Perfex endpoint; verify compatibility with your own installation. A configured public HTTPS endpoint and key are required; redirects are disabled, non-2xx responses are rejected, and response bodies are not logged. Automatic retries and duplicate prevention remain unimplemented. `functions.php` is now a compatibility stub without duplicate functions or hooks.
 
 ### 💡 Data flow
 
@@ -87,7 +87,7 @@ This prototype connects WordPress events to an external endpoint. Registration s
 
 - Use a staging installation with synthetic customers; never commit live API credentials or include them in bug reports.
 - Exercise registration and a registered customer's order separately. Guest orders should not send registered-user data.
-- Exercise 2xx, 401, 429, 500 and network failure responses against a test endpoint. The current implementation does not correctly classify non-2xx responses; this remains an open limitation.
+- Exercise 2xx, 401, 429, 500 and network failure responses against a test endpoint. Only 2xx responses should be accepted.
 - Verify data retention, duplicate prevention and removal of sensitive data from logs before a live deployment.
 
 ### 👤 Author and copyright
@@ -97,3 +97,8 @@ Copyright © M. Amin Askari (م.امین عسکری). [GitHub](https://github.co
 ### 📜 License
 
 This project is licensed under MIT. See [LICENSE](LICENSE) for the full terms.
+
+
+## Transport regression checks / آزمون ارتباط
+
+Run `php -l index.php` and `php tests/transport.php` from the repository root. The test stubs WordPress functions and checks transport decisions; a real WordPress/WooCommerce staging environment and your CRM API contract must still be verified. Internal/private destinations are intentionally not supported by this transport.
